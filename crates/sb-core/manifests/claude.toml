@@ -1,0 +1,29 @@
+agent = "claude"
+label = "Claude Code"
+launch_cmd = "claude"
+
+blocked_patterns = [
+  '(?i)do\s+you\s+want\s+to\s+(?:proceed|run|make|create|edit)',
+  '(?i)yes,\s+and\s+don.t\s+ask\s+again',
+  '(?i)enter\s+to\s+(?:select|confirm)',
+  '(?i)allow\s+(?:once|always|this\s+session)',
+  '(?i)\[(?:y/n|Y/n|y/N)\]',
+]
+
+working_patterns = [
+  '[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏◐◓◑◒⣾⣽⣻⢿⡿⣟⣯⣷]',
+  '(?i)esc\s+to\s+interrupt',
+  '(?i)\b(?:thinking|working|shimmying|vibing|running)\.{0,3}…?',
+]
+
+error_patterns = [
+  '(?i)^api\s+error:',
+  '(?i)^error:\s+\S',
+  '(?i)overloaded_error|rate_limit_error',
+  '(?i)usage\s+limit\s+reached|limit\s+will\s+reset',
+]
+
+done_patterns = [
+  '(?i)ctrl\+o\s+to\s+expand',
+  '(?i)bypass\s+permissions|accept\s+edits|plan\s+mode',
+]

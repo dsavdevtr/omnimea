@@ -1,0 +1,49 @@
+[package]
+name = "sb-core"
+description = "Omnimea core: data model, import, (later) SSH, SFTP, tunnels"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+# How guessable a master password is (password.rs).
+zxcvbn = { version = "3", default-features = false }
+sbvault = { path = "../sbvault" }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+keyring-core = "1"
+# Same version russh pins, so keys parsed here are the ones the SSH engine will use.
+ssh-key = { version = "=0.7.0-rc.12", default-features = false, features = ["std", "ed25519", "p256", "p384", "p521", "rsa", "encryption", "ppk", "rand_core"] }
+getrandom = { version = "0.4", features = ["sys_rng"] }
+zeroize = "1.9"
+russh = { version = "0.65", default-features = false, features = ["ring", "rsa", "flate2"] }
+tokio = { version = "1", features = ["net", "time", "io-util", "sync", "fs", "rt", "macros"] }
+russh-sftp = "4"
+sha2 = "0.11"
+# S3: requests signed with AWS Signature Version 4 (HMAC-SHA256).
+hmac = "0.13"
+# WebDAV: a small blocking HTTP client; TLS through rustls with ring (as russh) and bundled roots.
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+# The same rustls and roots ureq uses, for our own certificate check (a certificate trusted by its fingerprint).
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "logging", "ring"] }
+webpki-roots = "1"
+rustls-webpki = { version = "0.103", default-features = false, features = ["alloc"] }
+base64ct = { version = "1", features = ["alloc"] }
+regex = "1"
+toml = "0.8"
+
+# Quick unlock: the OS keyring of each platform.
+[target.'cfg(target_os = "linux")'.dependencies]
+linux-keyutils-keyring-store = "1"
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1", features = ["keychain"] }
+[target.'cfg(windows)'.dependencies]
+windows-native-keyring-store = "1"
+[target.'cfg(target_os = "ios")'.dependencies]
+apple-native-keyring-store = { version = "1", features = ["protected"] }
+
+[dev-dependencies]
+zip = { version = "9", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+russh = { version = "0.65", default-features = false, features = ["ring", "rsa", "flate2"] }

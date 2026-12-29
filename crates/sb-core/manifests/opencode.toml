@@ -1,0 +1,28 @@
+agent = "opencode"
+label = "OpenCode"
+launch_cmd = "opencode"
+
+blocked_patterns = [
+  '(?i)permission\s+required',
+  '(?i)allow\s+once|allow\s+always|reject',
+  '(?i)\[(?:y/n|Y/n|y/N)\]',
+]
+
+working_patterns = [
+  '[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏◐◓◑◒⣾⣽⣻⢿⡿⣟⣯⣷]',
+  '(?i)esc\s+to\s+interrupt|ctrl\+c\s+to\s+interrupt',
+  '(?i)\b(?:thinking|working|generating)\.{0,3}…?',
+]
+
+error_patterns = [
+  '(?i)upstream\s+request\s+failed',
+  '(?i)model\s+is\s+unavailable',
+  '(?i)free\s+(?:usage\s+)?(?:limit\s+reached|exceeded)',
+  '(?i)usage\s+limit\s+reached|rate\s+limit(?:ed|\s+(?:reached|exceeded))|quota\s+exceeded',
+  '(?i)not\s+available\s+in\s+your\s+country',
+  '(?i)^error:\s+\S',
+]
+
+done_patterns = [
+  '(?i)┃\s*build\s*·|┃\s*plan\s*·|ask\s+anything',
+]

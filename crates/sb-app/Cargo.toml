@@ -1,0 +1,27 @@
+[package]
+name = "sb-app"
+description = "Omnimea application layer: what the interface (Tauri commands) calls"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+sbvault = { path = "../sbvault" }
+sb-core = { path = "../sb-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zeroize = "1.9"
+# The editor's legacy encodings (CP1251, KOI8-R...): the WHATWG set.
+encoding_rs = "0.8"
+russh = { version = "0.65", default-features = false, features = ["ring", "rsa", "flate2"] }
+tokio = { version = "1", features = ["sync", "rt", "macros", "time"] }
+base64ct = { version = "1", features = ["alloc"] }
+
+# The local terminal (runtime/local.rs): ConPTY on Windows, pty on Linux and macOS.
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+portable-pty = "0.9"
+
+[dev-dependencies]
+keyring-core = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }

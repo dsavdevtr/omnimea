@@ -1,0 +1,51 @@
+[package]
+name = "omnimea"
+description = "Omnimea desktop app: the Tauri window around sb-app"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+# Mobile builds load the app as a library; the desktop binary is src/main.rs.
+[lib]
+name = "omnimea_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+sb-app = { path = "../../crates/sb-app" }
+sb-core = { path = "../../crates/sb-core" }
+# Its allocator wipes freed memory (lib.rs).
+sbvault = { path = "../../crates/sbvault" }
+# 2.13 moved to GTK 0.19 while the dialog plugin (rfd) is still on 0.18: they cannot link together.
+tauri = { version = "~2.12", features = [] }
+tauri-plugin-dialog = "2.8"
+# Paste on phones, where the webview cannot read the clipboard by itself.
+tauri-plugin-clipboard-manager = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync"] }
+serde = { version = "1", features = ["derive"] }
+zeroize = "1.9"
+base64ct = { version = "1", features = ["alloc"] }
+
+# Desktop: one window per computer; starting it again brings that window up (two instances would
+# both write the same vault file).
+[target.'cfg(any(target_os = "linux", target_os = "macos", windows))'.dependencies]
+tauri-plugin-single-instance = "2"
+# The window opens where and as large as it was left.
+tauri-plugin-window-state = "2"
+# The data folder before the window exists (Shellbridge's is moved there once; lib.rs).
+dirs = "7"
+
+# Windows: files opened in their program (or "Open with") through the shell, owned by the app's
+# window, so the system's warnings and choices come up in front of it.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Com", "Win32_System_Registry", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+# Android: quick unlock by fingerprint (the OS keyring for sb-core, QuickUnlockPlugin.kt), the
+# background service and the files of other apps.
+[target.'cfg(target_os = "android")'.dependencies]
+keyring-core = "1"
+serde_json = "1"
+sha2 = "0.11"

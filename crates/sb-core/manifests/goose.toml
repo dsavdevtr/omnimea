@@ -1,0 +1,22 @@
+agent = "goose"
+label = "Goose / Cline"
+launch_cmd = "goose"
+
+blocked_patterns = [
+  '(?i)approve\s+tool|allow\s+tool',
+  '(?i)enter\s+to\s+select',
+  '(?i)\[(?:y/n|Y/n|y/N)\]',
+]
+
+working_patterns = [
+  '[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏◐◓◑◒⣾⣽⣻⢿⡿⣟⣯⣷]',
+  '(?i)thinking\.{0,3}…?|working\.{0,3}…?',
+]
+
+error_patterns = [
+  '(?i)^error:\s+\S',
+]
+
+done_patterns = [
+  '(?i)^goose>\s*$',
+]

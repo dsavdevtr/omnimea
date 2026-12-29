@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The main window. Its own commands (sb-app) are allowed by default; plugins only what is listed. allow-destroy: closing the window after asking about unsaved edits; allow-set-theme: the title bar light or dark with the session's scheme. Clipboard: text, for Paste and copying on phones.",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-destroy", "core:window:allow-set-theme", "clipboard-manager:allow-read-text", "clipboard-manager:allow-write-text"]
+}

@@ -1,0 +1,15 @@
+name: Idea / Предложение
+description: Something you miss. По-русски тоже можно.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do / Что вы хотите сделать
+      description: The task itself, and how you do it now. Сама задача и как вы решаете её сейчас.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work / Как это могло бы работать

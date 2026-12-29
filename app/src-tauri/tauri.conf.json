@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Omnimea",
+  "identifier": "app.omnimea",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Omnimea",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 600,
+        "backgroundColor": "#0F1115"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "DeveloperTool",
+    "shortDescription": "SSH client with an encrypted, serverless vault",
+    "longDescription": "Hosts, keys, terminals, tunnels, SFTP and a remote editor, all kept in one encrypted .omnimea file that you carry or sync yourself. No account, no server.",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/dsavdevtr/omnimea",
+    "copyright": "© 2026 DSavit",
+    "publisher": "Omnimea"
+  },
+  "version": "0.6.0"
+}

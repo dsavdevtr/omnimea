@@ -1,0 +1,34 @@
+agent = "antigravity"
+label = "Antigravity CLI"
+launch_cmd = "agy"
+
+blocked_patterns = [
+  '(?i)question\s+\d+/\d+:',
+  '(?i)enter\s+to\s+(select|confirm|submit)',
+  '(?i)write-in(?:\.\.\.|…)',
+  '(?i)allow\s+(once|always|this|tool|command)',
+  '(?i)approve\s+or\s+reject',
+  '(?i)\[(?:y/n|Y/n|y/N)\]',
+]
+
+working_patterns = [
+  '[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏◐◓◑◒⣾⣽⣻⢿⡿⣟⣯⣷]',
+  '(?i)\b(?:working|thinking|generating|running tool)\.{0,3}…?',
+  '(?i)esc\s+to\s+interrupt',
+  '(?i)alt\+m\s+to\s+send\s+immediately',
+]
+
+error_patterns = [
+  '(?i)^error:\s+\S',
+  '(?i)eligibility\s+check\s+failed',
+  '(?i)rate\s+limit\s+exceeded',
+  '(?i)quota\s+exceeded',
+  '(?i)connection\s+refused|upstream\s+request\s+failed',
+]
+
+done_patterns = [
+  '(?i)thought\s+for\s+\d+',
+  '(?i)explored\s+\d+\s+files?',
+  '(?i)ran\s+\d+\s+commands?',
+  '(?i)gemini\s+\d[\w\s.-]*·\s*(?:high|medium|low|fast)',
+]

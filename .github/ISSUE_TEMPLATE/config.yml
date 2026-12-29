@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerability / Уязвимость
+    url: https://github.com/dsavdevtr/omnimea/security/policy
+    about: Please report it privately. Пожалуйста, сообщите о ней закрыто.
+  - name: Troubleshooting / Если что-то не работает
+    url: https://github.com/dsavdevtr/omnimea/blob/main/docs/troubleshooting.md
+    about: Common questions and answers. Частые вопросы и ответы (есть на русском).

@@ -1,0 +1,26 @@
+agent = "codex"
+label = "Codex CLI"
+launch_cmd = "codex"
+
+blocked_patterns = [
+  '(?i)approve\s+(?:command|patch|edit)',
+  '(?i)press\s+enter\s+to\s+confirm',
+  '(?i)allow\s+once|always\s+allow',
+  '(?i)\[(?:y/n|Y/n|y/N)\]',
+]
+
+working_patterns = [
+  '[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏◐◓◑◒⣾⣽⣻⢿⡿⣟⣯⣷]',
+  '(?i)esc\s+to\s+interrupt',
+  '(?i)\b(?:working|thinking|running)\.{0,3}…?',
+]
+
+error_patterns = [
+  '(?i)^error:\s+\S',
+  '(?i)rate\s+limit|quota\s+exceeded',
+  '(?i)hit\s+your\s+usage\s+limit',
+]
+
+done_patterns = [
+  '(?i)context\s+left|tokens\s+used',
+]

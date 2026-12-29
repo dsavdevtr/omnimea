@@ -1,0 +1,14 @@
+target/
+node_modules/
+dist/
+*.sbvault
+/build/
+*.omnimea
+
+# Signing keys and secrets never belong here
+keystore.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+.env*

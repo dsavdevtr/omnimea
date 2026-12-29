@@ -1,0 +1,22 @@
+agent = "gemini"
+label = "Gemini CLI"
+launch_cmd = "gemini"
+
+blocked_patterns = [
+  '(?i)confirm\s+execution|allow\s+execution',
+  '(?i)enter\s+to\s+select',
+  '(?i)\[(?:y/n|Y/n|y/N)\]',
+]
+
+working_patterns = [
+  '[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏◐◓◑◒⣾⣽⣻⢿⡿⣟⣯⣷]',
+  '(?i)esc\s+to\s+cancel|thinking\.{0,3}…?|working\.{0,3}…?',
+]
+
+error_patterns = [
+  '(?i)^error:\s+\S|quota\s+exceeded',
+]
+
+done_patterns = [
+  '(?i)type\s+your\s+message',
+]

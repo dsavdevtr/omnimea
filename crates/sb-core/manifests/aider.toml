@@ -1,0 +1,23 @@
+agent = "aider"
+label = "Aider"
+launch_cmd = "aider"
+
+blocked_patterns = [
+  '(?i)\(y\)es/\(n\)o',
+  '(?i)add\s+.*\s+to\s+the\s+chat\?',
+  '(?i)run\s+shell\s+command\?',
+  '(?i)\[(?:y/n|Y/n|y/N)\]',
+]
+
+working_patterns = [
+  '[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏◐◓◑◒⣾⣽⣻⢿⡿⣟⣯⣷]',
+  '(?i)waiting\s+for\s+llm',
+]
+
+error_patterns = [
+  '(?i)^error:\s+\S|litellm\..*error',
+]
+
+done_patterns = [
+  '(?i)^aider>\s*$',
+]

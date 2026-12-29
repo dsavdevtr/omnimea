@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = ["crates/sbvault", "crates/sbvault-cli", "crates/sb-core", "crates/sb-app", "app/src-tauri"]
+# The desktop app needs WebKitGTK and friends to build (docs/building.md); plain `cargo test` skips it.
+default-members = ["crates/sbvault", "crates/sbvault-cli", "crates/sb-core", "crates/sb-app"]
+
+[workspace.package]
+edition = "2024"
+version = "0.6.0"
+publish = false
+license = "GPL-3.0-or-later"
+
+# Argon2 with 64 MiB is slow unoptimized; keep debug test runs fast.
+# Debug builds stay small (they take a lot of disk): line numbers for our crates, no debug
+# info for dependencies.
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+debug = false
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+[profile.dev.package.rsa]
+opt-level = 3
+[profile.dev.package.crypto-bigint]
+opt-level = 3
+[profile.dev.package.bcrypt-pbkdf]
+opt-level = 3
+[profile.dev.package.blowfish]
+opt-level = 3
+# Sync passes decrypt, inflate and parse every copy: keep the simulation test quick.
+[profile.dev.package.chacha20]
+opt-level = 3
+[profile.dev.package.poly1305]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.serde_json]
+opt-level = 3
+[profile.dev.package.zip]
+opt-level = 3
+[profile.dev.package.crc32fast]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.sbvault]
+opt-level = 2
+
+# Installers: no debug symbols in the shipped binary, a smaller one through thin LTO.
+[profile.release]
+strip = true
+lto = "thin"
